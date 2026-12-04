@@ -30,9 +30,11 @@ set(TextToSpeechServiceClient_SOURCES
 
 if(TTS_DEFAULT_BACKEND STREQUAL "firebolt")
     if(USE_NATIVE_FIREBOLT_SDK)
+        message(STATUS "kykumar Using Native Firebolt SDK")
         list(APPEND TextToSpeechServiceClient_SOURCES TextToSpeechServiceNativeFirebolt.cpp)
         add_definitions(-DUSE_NATIVE_FIREBOLT_SDK=1)
     else()
+        message(STATUS "kykumar Using old Firebolt SDK")
         list(APPEND TextToSpeechServiceClient_SOURCES TextToSpeechServiceFirebolt.cpp)
     endif()
 endif()
@@ -49,8 +51,10 @@ set(TTSClient_SOURCES
 if(TTS_DEFAULT_BACKEND STREQUAL "firebolt")
     add_definitions(-DTTS_DEFAULT_BACKEND_FIREBOLT)
     if(USE_NATIVE_FIREBOLT_SDK)
+        message(STATUS "kykumar Using Native Firebolt SDK")
         list(APPEND TTSClient_SOURCES TTSClientPrivateNativeFirebolt.cpp)
     else()
+        message(STATUS "kykumar Using old Firebolt SDK")
         list(APPEND TTSClient_SOURCES TTSClientPrivateFirebolt.cpp)
     endif()
 endif()
@@ -70,6 +74,7 @@ endif()
 
 if(TTS_DEFAULT_BACKEND STREQUAL "firebolt")
     if(USE_NATIVE_FIREBOLT_SDK)
+        message(STATUS "kykumar linking  Native Firebolt SDK")
         target_link_libraries(TextToSpeechServiceClient PUBLIC
             ${WPEFRAMEWORK_PLUGINS_LIBRARIES}
             ${WPEFRAMEWORK_SECURITYUTIL_LIBRARIES}
@@ -77,6 +82,7 @@ if(TTS_DEFAULT_BACKEND STREQUAL "firebolt")
             FireboltClient
         )
     else()
+        message(STATUS "kykumar linking old Firebolt SDK")
         target_link_libraries(TextToSpeechServiceClient PUBLIC
             ${WPEFRAMEWORK_PLUGINS_LIBRARIES}
             ${WPEFRAMEWORK_SECURITYUTIL_LIBRARIES}
