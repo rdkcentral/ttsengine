@@ -380,7 +380,7 @@ bool TextToSpeechServiceFirebolt::speak(std::string &, uint32_t &speechid, std::
     }
 
     speechid = *result;
-    TTSLOG_INFO("kykumar firebolt speak returned %d\n", speechid);
+    TTSLOG_INFO("firebolt speak returned %d\n", speechid);
     return true;
 }
 
